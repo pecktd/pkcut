@@ -1,0 +1,52 @@
+pkcut - third-party software
+============================
+
+pkcut's own source code is released under the MIT License (see LICENSE).
+The standalone build (dist\pkcut) also ships the components below. Each one is
+covered by its own licence; the full texts are in the "licenses" folder.
+
+
+FFmpeg (ffmpeg.exe, ffprobe.exe)
+--------------------------------
+Version: 8.1.1, "full" Windows build by gyan.dev
+License: GNU General Public License v3 (licenses\ffmpeg-GPL-3.0.txt)
+FFmpeg source code:  https://ffmpeg.org/download.html  (git: https://git.ffmpeg.org/ffmpeg.git)
+Build and its configuration: https://www.gyan.dev/ffmpeg/builds/
+
+pkcut does not link to FFmpeg. It runs ffmpeg.exe and ffprobe.exe as separate
+programs, and you may replace those files with any other FFmpeg build. This build
+includes no "nonfree" components. As the GPL requires, the corresponding source
+code is available at the links above.
+
+The bundled FFmpeg includes x264 (GPL) for H.264 encoding. H.264 and AAC are
+covered by patents in some countries. If you distribute pkcut commercially, check
+whether a patent licence applies to you.
+
+
+Qt for Python (PySide6) and Qt 6
+--------------------------------
+Version: 6.11.1
+License: GNU Lesser General Public License v3 (licenses\Qt-PySide6-LGPL-3.0.txt,
+         which adds to the GPL v3 text in licenses\ffmpeg-GPL-3.0.txt)
+Source code: https://download.qt.io/official_releases/QtForPython/
+             https://code.qt.io/cgit/pyside/pyside-setup.git/
+             https://download.qt.io/official_releases/qt/
+
+The Qt and PySide6 libraries are separate DLL/PYD files in _internal\PySide6 and
+can be replaced with compatible versions you build or modify yourself.
+Qt Multimedia includes FFmpeg libraries (avcodec, avformat, avutil, swresample,
+swscale) under the LGPL; their sources are available from the FFmpeg links above.
+
+
+Python
+------
+Version: 3.12
+License: Python Software Foundation License (licenses\Python-PSF.txt)
+Source code: https://www.python.org/downloads/source/
+
+
+PyInstaller bootloader
+----------------------
+The pkcut.exe launcher is built with PyInstaller. Its bootloader is GPL v2 with an
+exception that allows it to be distributed with programs under any licence.
+Source code: https://github.com/pyinstaller/pyinstaller
