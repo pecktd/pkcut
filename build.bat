@@ -5,6 +5,7 @@ cd /d "%~dp0"
 python tools_make_icon.py || exit /b 1
 python -m PyInstaller --noconfirm --clean --windowed --onedir --name pkcut ^
   --icon assets\pkcut.ico ^
+  --add-data "assets\pkcut.ico;assets" ^
   --exclude-module PySide6.QtWebEngineCore --exclude-module PySide6.QtWebEngineWidgets ^
   --exclude-module PySide6.Qt3DCore --exclude-module PySide6.QtPdf ^
   --exclude-module PySide6.QtCharts --exclude-module PySide6.QtDataVisualization ^

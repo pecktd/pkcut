@@ -21,6 +21,7 @@ from PySide6.QtCore import QPointF, QRectF, QThread, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import (
     QColor,
     QFont,
+    QIcon,
     QKeySequence,
     QPainter,
     QPalette,
@@ -1242,6 +1243,10 @@ def dark_palette(app: QApplication) -> None:
 def main() -> int:
     app = QApplication(sys.argv)
     app.setApplicationName("pkcut")
+    base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    icon = os.path.join(base, "assets", "pkcut.ico")
+    if os.path.isfile(icon):
+        app.setWindowIcon(QIcon(icon))
     dark_palette(app)
     win = MainWindow()
     win.show()
